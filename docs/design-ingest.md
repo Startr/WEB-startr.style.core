@@ -162,7 +162,9 @@ Then:
 - Treat the `color-literal` and `font-literal` flags as pointers to a token or recipe.
 - Keep fonts self-hosted. Never load a face from another origin. Map the draft's face to `--font-sans` or `--font-mono` first. A face the kit lacks goes to Alexander as a branding decision [MANUALLY].
 - Set a button's hover colour once with `--button-hover`, on `:root` or on any ancestor. Every button below it takes that colour on hover. Unset, hover keeps the button's own background.
-- Tokens flip with `[data-theme="dark"]`, so a page that uses tokens needs no dark-mode rules of its own. Dark mode keeps the published 1.x values.
+- Tokens flip with `[data-theme="dark"]`, so a page that uses tokens needs no dark-mode rules of its own. Dark mode keeps the published 1.x values, but for its links and shadows (1.6.0).
+- `data-theme="auto"` on `<html>` is dark while the device is dark, with no script (1.6.0). A page with a switch sets `dark`, or nothing for light.
+- In dark mode `--links` is `--primary` mixed with the light ink, because `--primary` is a fill. A site whose dark `--primary` is already light sets `--links: var(--primary)`.
 - `--white` and `--black` flip in dark mode. For a white or black that never flips, use the base tokens `--color-7` and `--color-0`. Text on `--primary` wants `--color-7`. A button's text already reads it: `--button-text` is `--color-7`, so button text stays white in both themes. Override it with `--btn-c` on one button or `--button-text` on a subtree.
 - `--mixed` and `--toned` need `color-mix()` and `@property` (Safari 16.4, Firefox 128). `--mixed` also needs `round()` and `mod()` (Chrome 125). Where those are missing, the variable is invalid and the `var()` fallback applies.
 - Always write a fallback: `var(--toned, #hex)`. Prefer a nearby token when it gives the same look, such as `var(--toned, var(--text-muted))`. Otherwise use the hex the formula gives. This fallback is the one place a literal hex may sit in a template.

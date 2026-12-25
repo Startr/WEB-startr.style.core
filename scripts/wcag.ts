@@ -64,10 +64,10 @@ export function blockOf(css: string, selector: string): Map<string, string> {
   return out;
 }
 
-/** The token map for a theme: :root, and for dark the [data-theme="dark"] block on top of it. */
+/** The token map for a theme: :root, and for dark the dark-tokens mixin on top of it ([data-theme="dark"], and "auto" on a dark device). */
 export function tokens(css: string, theme: "light" | "dark"): Map<string, string> {
   const map = blockOf(css, ":root");
-  if (theme === "dark") for (const [k, v] of blockOf(css, '[data-theme="dark"]')) map.set(k, v);
+  if (theme === "dark") for (const [k, v] of blockOf(css, "@define-mixin dark-tokens")) map.set(k, v);
   return map;
 }
 

@@ -155,6 +155,22 @@ describe("text contrast, from the source", () => {
     expect(ratio("dark", "--text-bright")).toBeGreaterThanOrEqual(AA);
   });
 
+  test("a link reaches AA on the page in both themes; in dark, plain --primary would not", () => {
+    for (const theme of ["light", "dark"] as const) expect(ratio(theme, "--links")).toBeGreaterThanOrEqual(AA);
+    expect(ratio("dark", "--primary")).toBeLessThan(2);
+  });
+
+  test("dark shadows are black, not a glow, and the browser's own controls turn", () => {
+    const dark = tokens(variables, "dark");
+    for (const name of ["--shadow-color-light", "--shadow-color-dark"]) expect(dark.get(name)).toMatch(/^rgb\(0 0 0 \/ /);
+    expect(variables).toMatch(/@define-mixin dark-tokens \{[^}]*color-scheme: dark;/);
+  });
+
+  test('data-theme="auto" is the same dark, and only while the device is dark', () => {
+    expect(variables).toMatch(/\[data-theme="dark"\] \{\s*@mixin dark-tokens;\s*\}/);
+    expect(variables).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*\[data-theme="auto"\] \{\s*@mixin dark-tokens;\s*\}\s*\}/);
+  });
+
   test("the order holds in both themes: --text-main, then --text-bright, then --text-muted", () => {
     for (const theme of ["light", "dark"] as const) {
       expect(ratio(theme, "--text-main")).toBeGreaterThan(ratio(theme, "--text-bright"));

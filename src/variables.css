@@ -111,8 +111,13 @@
 /* ═══════════════════════════════════════════════════════════════
    Dark Mode
    Override base 16 → derived colors auto-update via cascade.
+   One set of tokens, used twice: data-theme="dark" is dark, and
+   data-theme="auto" is dark while the device is. No script needed.
    ═══════════════════════════════════════════════════════════════ */
-[data-theme="dark"] {
+@define-mixin dark-tokens {
+  /* The browser's own controls, scrollbars and canvas turn too. */
+  color-scheme: dark;
+
   /*
      Dark backgrounds use warm off-black, never pure #000000.
      Pure black causes OLED halation (bright text halos) and pixel
@@ -145,10 +150,13 @@
   --selection: color-mix(in srgb, var(--white) 20%, var(--black) 80%);
   --focus: color-mix(in srgb, var(--blue) 35%, var(--background) 65%);
   --border: color-mix(in srgb, var(--black) 20%, var(--white) 80%);
+  /* --primary is a fill, mid or dark in both themes, so as text on a dark page it cannot be read (the default purple is
+     1.4:1). Links mix it with the light ink. A site whose dark --primary is already light sets --links itself. */
+  --links: color-mix(in srgb, var(--primary) 50%, var(--black) 50%);
 
-  /* Dark shadow colors */
-  --shadow-color-light: color-mix(in srgb, var(--black) 50%, var(--white) 50%);
-  --shadow-color-dark: color-mix(in srgb, var(--black) 70%, var(--white) 30%);
+  /* Dark shadow colors. Always black: mixed from --black, which is light here, they glowed. */
+  --shadow-color-light: rgb(0 0 0 / .35);
+  --shadow-color-dark: rgb(0 0 0 / .5);
 
   --accent-shadow: 0 10px 15px -3px var(--shadow-color-light), 0 4px 6px -2px var(--shadow-color-dark);
   --button-shadow: 0 4px 6px -1px var(--shadow-color-light), 0 2px 4px -1px var(--shadow-color-dark);
@@ -159,6 +167,16 @@
 
   /* Dark select-arrow (white fill) */
   --select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='62.5' width='116.9' fill='%23FFFFFF'%3E%3Cpath d='M115.3 1.6c-1.6-1.6-4.2-1.6-5.8 0l-51 51.1L7.4 1.6C5.8 0 3.2 0 1.6 1.6 0 3.2 0 5.8 1.6 7.4l53.9 53.9c.8.8 1.8 1.2 2.9 1.2 1 0 2.1-.4 2.9-1.2l53.9-53.9c1.7-1.6 1.7-4.2.1-5.8z'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] {
+  @mixin dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    @mixin dark-tokens;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -174,6 +192,8 @@
    when var() is used, and nothing falls back. So each tint starts as
    a literal, and the math replaces it under @supports. Keep the
    literals near the math: scripts/color.test.ts checks them.
+   data-theme="auto" has no literals: the build moves its media block to the end,
+   where they would beat the math.
    ═══════════════════════════════════════════════════════════════ */
 :root {
   --primary-tint: #eeebf6;

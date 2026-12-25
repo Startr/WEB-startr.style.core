@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "extra",
+    "selector": "^\\[data-theme=\"dark\"\\]$",
+    "media": "^$",
+    "prop": "^(color-scheme|--links)$",
+    "reason": "Kit 1.6.0. Dark mode turns the browser's own controls (color-scheme), and its links are --primary mixed with the light ink: 4.9:1 on --background, where the default purple alone is 1.4:1. P left both out."
+  },
+  {
+    "kind": "changed",
+    "selector": "^\\[data-theme=\"dark\"\\]$",
+    "media": "^$",
+    "prop": "^--shadow-color-(light|dark)$",
+    "reason": "Kit 1.6.0. Dark shadows are black. P mixed them from --black, which is light grey in dark mode, so buttons and cards glowed."
+  },
+  {
+    "kind": "extra",
+    "selector": "^\\[data-theme=\"auto\"\\]$",
+    "media": "prefers-color-scheme: ?dark",
+    "reason": "Kit 1.6.0. New and opt-in: data-theme=\"auto\" carries the dark tokens while the device is dark. No page that does not ask for it changes."
+  }
+]

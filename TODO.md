@@ -18,6 +18,14 @@
     - Trellis needs a candidate with its fonts inlined (as `scripts/vendor_kit.py` does): the raw sheet's `@import url('/fonts/…')` 404s on a consumer host and every text box resizes, which reads as 1,500 changes
   - [ ] Release: git-flow `release/1.5.0`, `make core_publish`, `make version_snapshot V=1.5.0` (Startr/Style)
 
+- [ ] **Kit 1.6.0: dark mode that reads and follows the device** #release — four gaps found building Trellis's light and dark (Alexander's yes, 2026-12-25)
+  - [x] `color-scheme: dark`, so the browser's own controls and scrollbars turn
+  - [x] Dark shadows are black; mixed from `--black`, they glowed
+  - [x] Dark `--links` is `--primary` mixed with the light ink: 4.9:1, where the default purple alone was 1.4:1
+  - [x] `data-theme="auto"` follows the device with no script; opt-in
+  - [ ] Before release: `probe:diff --sheet` on AI-UI and Trellis, light and dark
+  - [ ] Release: git-flow `release/1.6.0`, `make core_publish`, `make version_snapshot V=1.6.0` (Startr/Style)
+
 - [ ] [MANUALLY] **Narrow the Cloudflare image rule** #release: Cloudflare, not Netlify: a redirect rule on the startr.style zone sends /v1.3.2/ and /v1.4.0/ to image.startr.cloud; narrow it to numeric WxH (Startr/Style TODO.md)
 
 ## 📋 Backlog
